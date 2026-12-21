@@ -2,141 +2,75 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b29">
 <title>The Typewriter Quest | APM Museum</title>
 <style>
-:root{--ink:#183746;--teal:#167c80;--gold:#d6a23a;--paper:#f5f2e9;--card:#fffdf8;--muted:#64757b}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-header{background:linear-gradient(120deg,#183746,#167c80);color:white;padding:26px 18px 30px}
-.wrap{max-width:920px;margin:auto;padding:0 16px}
-.kicker{letter-spacing:.16em;font-size:11px;font-weight:bold;opacity:.8}
-h1{font-family:Georgia,serif;font-size:clamp(32px,6vw,54px);line-height:1.02;margin:12px 0}
-header p{max-width:650px;line-height:1.6;color:#e4eeee}
-.pill{display:inline-block;border:1px solid #ffffff66;border-radius:99px;padding:6px 10px;font-size:11px;letter-spacing:.06em}
-main{padding:22px 0 50px}.hero,.panel,.mission{background:var(--card);border:1px solid #e5dfd2;border-radius:18px;padding:20px;box-shadow:0 8px 24px #1837460c;margin-bottom:16px}
-.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;align-items:center}
-.typewriter{background:#e8e2d5;border-radius:15px;padding:18px;text-align:center;font-size:46px}
-h2{font-family:Georgia,serif;margin:0 0 10px;font-size:25px}h3{margin:0 0 8px;font-size:18px}
-p{line-height:1.55}.muted{color:var(--muted);font-size:13px}
-button,.btn{border:0;border-radius:10px;background:var(--teal);color:white;padding:12px 16px;font-weight:bold;cursor:pointer}
-button.secondary{background:#e8efed;color:var(--ink)}button:disabled{opacity:.4;cursor:not-allowed}
-.progress{height:8px;background:#e6e3dc;border-radius:99px;overflow:hidden;margin:12px 0}.bar{height:100%;background:var(--gold);width:0;transition:.25s}
-.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#f1eee5;padding:10px 13px;border-radius:10px;font-size:13px}
-.mission-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
-.tag{font-size:11px;color:var(--teal);font-weight:bold;letter-spacing:.1em}
-.choice{display:block;width:100%;text-align:left;margin:8px 0;background:#f1eee5;color:var(--ink);border:1px solid #e0d9ca}
-.choice.selected{border:2px solid var(--teal);background:#e7f1ef}
-.feedback{padding:12px;border-radius:10px;background:#eef4f1;margin-top:12px}
-.stage-list{display:grid;gap:8px}.stage{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border:1px solid #e2dccf;border-radius:10px;background:#faf8f2}
-.stage button{padding:6px 10px}
-input{width:100%;padding:13px;border:1px solid #cfc8ba;border-radius:10px;font-size:16px;background:white}
-.badge{border:2px solid var(--gold);border-radius:15px;text-align:center;padding:22px;background:#fff9e9}
-.hidden{display:none}.mission-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.mission-nav button{font-size:12px;padding:9px 11px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:650px){.hero-grid{grid-template-columns:1fr}.typewriter{font-size:38px}}
+:root{--ink:#1c2926;--forest:#203c36;--moss:#64745a;--rust:#b85c38;--gold:#d5a44c;--paper:#f4efe4;--cream:#fffaf1;--muted:#77776c;--line:#e5dac8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.topbar{padding:17px 0;border-bottom:1px solid #d9cebc;background:#f8f3e9}.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:700 13px Georgia,serif;letter-spacing:.12em;text-transform:uppercase}.brand span{color:var(--rust)}.nav{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.hero{background:var(--forest);color:#fffaf1;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-100px;top:-130px;width:440px;height:440px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff07}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:68px 0 62px}.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#e5bd79;font-weight:bold}.hero h1{font:700 clamp(42px,7vw,78px)/.94 Georgia,serif;letter-spacing:-.045em;margin:17px 0}.hero h1 em{color:#e8bc75;font-style:normal}.hero p{max-width:560px;color:#e0e5dc;line-height:1.75;font-size:16px}.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0}.chip{border:1px solid #ffffff4a;border-radius:99px;padding:8px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.hero-photo{height:390px;border:9px solid #eee5d4;background:#d9cbb3;box-shadow:18px 18px 0 #172d28;transform:rotate(1deg);overflow:hidden}.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}.hero-photo .fallback{height:100%;display:grid;place-items:center;color:#4b5148;text-align:center;padding:25px;font:italic 24px Georgia,serif}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rust);color:white;border:0;border-radius:4px;padding:14px 20px;font-weight:bold;cursor:pointer;text-decoration:none}.btn:hover{background:#9d492e}.btn.dark{background:var(--forest)}.btn.light{background:#e9e0d0;color:var(--ink)}
+section{padding:64px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:28px}.section-head h2{font:700 clamp(28px,4vw,42px)/1.05 Georgia,serif;margin:8px 0}.section-head p{max-width:470px;color:var(--muted);line-height:1.6;font-size:14px}.kicker{color:var(--rust);font-size:10px;font-weight:bold;letter-spacing:.2em;text-transform:uppercase}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.intro-card{background:var(--cream);border:1px solid var(--line);padding:26px}.intro-card h3{font:700 23px Georgia,serif;margin:0 0 10px}.intro-card p{color:var(--muted);line-height:1.65;font-size:14px}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:220px 220px;gap:13px}.gallery figure{margin:0;position:relative;overflow:hidden;background:#ded2bd}.gallery figure:first-child{grid-row:span 2}.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.gallery figure:hover img{transform:scale(1.04)}.gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:25px 14px 13px;background:linear-gradient(transparent,#111b);color:white;font-size:12px;font-weight:bold;letter-spacing:.04em}
+.mission-section{background:#e9e1d2}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}.stat{background:var(--cream);border:1px solid var(--line);padding:14px 16px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.stat b{display:block;font:700 25px Georgia,serif;margin-top:5px}.progress{height:7px;background:#d7cdbd;margin:16px 0 24px}.bar{height:100%;width:0;background:var(--rust);transition:width .25s}
+.missions{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mission{background:var(--cream);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;min-height:310px}.mission-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.num{font:italic 30px Georgia,serif;color:#c8b89f}.time{font-size:10px;color:var(--rust);letter-spacing:.13em}.mission h3{font:700 25px Georgia,serif;margin:0 0 9px}.mission p{color:var(--muted);font-size:14px;line-height:1.65}.mission .task{margin-top:auto;padding-top:14px}.choice{display:block;width:100%;text-align:left;padding:12px 13px;margin:7px 0;background:#f2ecdf;border:1px solid #e4d9c7;color:var(--ink);border-radius:3px;cursor:pointer}.choice:hover{border-color:var(--rust)}.feedback{padding:11px 13px;margin-top:10px;background:#e9efe7;color:#294338;font-size:13px;line-height:1.5}.hidden{display:none!important}
+.order-list{display:grid;gap:7px;margin:14px 0}.order-item{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:#f2ecdf;border:1px solid #e4d9c7;font-size:13px}.order-item button{border:0;background:var(--forest);color:white;padding:5px 9px;cursor:pointer;border-radius:3px}
+input,textarea{width:100%;padding:12px;border:1px solid #d8cbb8;background:#fffdf8;font:14px Arial;margin:8px 0}input:focus,textarea:focus{outline:2px solid #c88b63}.type-sample{background:#ede5d7;padding:14px;font:700 19px Georgia,serif;letter-spacing:.08em;text-align:center}
+.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.collection article{background:var(--cream);border:1px solid var(--line)}.collection img{width:100%;height:190px;object-fit:cover;display:block}.collection h3{font:700 20px Georgia,serif;margin:16px 16px 5px}.collection p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 16px 17px}
+.finish{background:var(--forest);color:white}.finish .section-head p{color:#d5ddd3}.finish-card{max-width:680px;margin:auto;background:#f8f0df;color:var(--ink);padding:34px;text-align:center;border:7px double #c49b5a}.finish-card h2{font:700 34px Georgia,serif;margin:12px 0}.finish-card p{color:var(--muted);line-height:1.6}.finish-card .medal{font-size:45px}
+footer{background:#172b29;color:#cbd3ca;padding:24px 0;font-size:11px;text-align:center;line-height:1.7}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr;padding:48px 0}.hero-photo{height:270px;order:-1}.intro-grid,.missions{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px 150px}.gallery figure:first-child{grid-row:span 2}.collection{grid-template-columns:1fr 1fr}.section-head{display:block}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat b{font-size:20px}}
+@media(max-width:440px){.gallery{grid-template-columns:1fr 1fr}.collection{grid-template-columns:1fr}.hero h1{font-size:48px}.stats{gap:6px}.stat small{font-size:8px}.stat b{font-size:18px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="kicker">APM MUSEUM · UNIVERSITI MALAYA</div>
-<h1>THE TYPEWRITER<br>QUEST</h1>
-<p>From symbols to screens. Explore the history of writing, discover how a typewriter works, and complete short challenges to become a Typewriter Explorer.</p>
-<span class="pill">12–15 MIN · MOBILE-FRIENDLY · NO APP REQUIRED</span>
+<div class="topbar"><div class="wrap"><div class="brand">APM <span>×</span> The Typewriter Quest</div><div class="nav">EXPLORE · PLAY · DISCOVER</div></div></div>
+<header class="hero"><div class="wrap hero-inner">
+<div><div class="eyebrow">Universiti Malaya · APM Museum</div><h1>FROM SYMBOLS<br>TO <em>SCREENS.</em></h1>
+<p>Step into the story of written communication. Explore real typewriters from the APM collection, solve bite-sized challenges and discover how a simple keystroke changed the way people write.</p>
+<div class="hero-meta"><span class="chip">12–15 MIN EXPERIENCE</span><span class="chip">MOBILE QUEST</span><span class="chip">NO APP NEEDED</span></div>
+<button class="btn" onclick="document.getElementById('missions').scrollIntoView()">Begin your quest <span>↗</span></button></div>
+<div class="hero-photo"><img src="assets/apm-typewriter-hero.webp" alt="Olivetti Tropical typewriter at APM Museum" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">A closer look at the machines that changed writing.</div></div>
 </div></header>
-<main class="wrap">
-<section class="hero">
-<div class="hero-grid"><div>
-<div class="tag">WELCOME, EXPLORER</div><h2>Your museum mission starts here.</h2>
-<p>Complete four missions. Learn by exploring, arranging, pressing and typing. Earn points as you go.</p>
-<button onclick="startQuest()">Start the quest →</button>
-</div><div class="typewriter" aria-label="Typewriter illustration">⌨️<div style="font: bold 13px Arial;letter-spacing:.12em;margin-top:8px">DISCOVER · PLAY · LEARN</div></div></div>
-</section>
-<section class="panel">
-<div class="stats"><div class="stat">⭐ Points: <b id="points">0</b></div><div class="stat">🏁 Missions: <b id="done">0 / 4</b></div><div class="stat">🏆 Rank: <b id="rank">Beginner</b></div></div>
-<div class="progress"><div class="bar" id="progress"></div></div>
-<div class="mission-nav">
-<button class="secondary" onclick="show('history')">1 · History</button>
-<button class="secondary" onclick="show('timeline')">2 · Timeline</button>
-<button class="secondary" onclick="show('mechanism')">3 · Mechanism</button>
-<button class="secondary" onclick="show('typing')">4 · Typing</button>
-<button class="secondary" onclick="show('finish')">Final badge</button>
+<main>
+<section><div class="wrap"><div class="section-head"><div><div class="kicker">01 / The experience</div><h2>A museum visit,<br>with a mission.</h2></div><p>Look closely at the original displays, use your phone to unlock short activities, and learn through doing—not just reading.</p></div>
+<div class="intro-grid"><article class="intro-card"><h3>Look closer</h3><p>Use the APM exhibition panels and typewriter collection as your learning materials. Scan the museum QR entry point to begin.</p></article><article class="intro-card"><h3>Learn by playing</h3><p>Complete four short missions: discover the story, arrange a timeline, explore a simplified mechanism and try a typing challenge.</p></article></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="section-head"><div><div class="kicker">02 / Inside APM</div><h2>Real objects. Real stories.</h2></div><p>These photographs are intended to connect the digital activities with the actual APM displays.</p></div>
+<div class="gallery">
+<figure><img src="assets/apm-writing-evolution.webp" alt="APM exhibition panel showing the evolution of writing" onerror="this.style.opacity='.08'"><figcaption>From pictographs to alphabets</figcaption></figure>
+<figure><img src="assets/apm-typewriter-history.webp" alt="Typewriter history display" onerror="this.style.opacity='.08'"><figcaption>The typewriter timeline</figcaption></figure>
+<figure><img src="assets/apm-typewriter-models.webp" alt="Different typewriter models displayed at APM" onerror="this.style.opacity='.08'"><figcaption>Different models</figcaption></figure>
+<figure><img src="assets/apm-olivetti-typing.webp" alt="Olivetti Tropical typewriter keyboard" onerror="this.style.opacity='.08'"><figcaption>Try the keys</figcaption></figure>
+<figure><img src="assets/apm-typewriter-collection.webp" alt="Typewriters in the APM collection" onerror="this.style.opacity='.08'"><figcaption>APM collection</figcaption></figure>
+</div></div></section>
+<section class="mission-section" id="missions"><div class="wrap"><div class="section-head"><div><div class="kicker">03 / Your missions</div><h2>Five steps to become<br>a Typewriter Explorer.</h2></div><p>Earn points as you explore. You can complete the activities at your own pace; accuracy and curiosity matter more than speed.</p></div>
+<div class="stats"><div class="stat"><small>Points earned</small><b id="points">0</b></div><div class="stat"><small>Missions completed</small><b id="done">0 / 4</b></div><div class="stat"><small>Your status</small><b id="rank">Beginner</b></div></div><div class="progress"><div class="bar" id="progress"></div></div>
+<div class="missions">
+<article class="mission" id="history"><div class="mission-top"><span class="num">01</span><span class="time">DISCOVER · 2 MIN</span></div><h3>Discover the Story</h3><p>Explore the writing evolution panel at APM. Trace the journey from early symbols to mechanical and digital writing.</p><div class="task"><div class="type-sample">SYMBOLS → WORDS → TEXT</div><p><b>Quick question:</b> Which device prints characters on paper when a user presses keys?</p><button class="choice" onclick="answer('history',this,false)">A. Radio receiver</button><button class="choice" onclick="answer('history',this,true)">B. Typewriter</button><button class="choice" onclick="answer('history',this,false)">C. Projector</button><div id="history-feedback" class="feedback hidden"></div></div></article>
+<article class="mission" id="timeline"><div class="mission-top"><span class="num">02</span><span class="time">ARRANGE · 2 MIN</span></div><h3>Timeline Puzzle</h3><p>Use the APM history display as a clue. Arrange these broad stages from earliest to latest using the arrows.</p><div class="task"><div class="order-list" id="stages"></div><button class="btn dark" onclick="checkTimeline()">Check my timeline</button><div id="timeline-feedback" class="feedback hidden"></div></div></article>
+<article class="mission" id="mechanism"><div class="mission-top"><span class="num">03</span><span class="time">EXPLORE · 3 MIN</span></div><h3>Mechanical Explorer</h3><p>Use the separate 3D-printed teaching model. Predict what will move, press the oversized key, then observe the linkage and typebar.</p><div class="task"><div class="type-sample">KEY → LINKAGE → TYPEBAR</div><p><b>Which part transfers movement from the key toward the typebar?</b></p><button class="choice" onclick="answer('mechanism',this,false)">A. Paper tray</button><button class="choice" onclick="answer('mechanism',this,true)">B. Lever / linkage</button><button class="choice" onclick="answer('mechanism',this,false)">C. Ribbon spool only</button><div id="mechanism-feedback" class="feedback hidden"></div><p style="font-size:11px">The demonstrator is a simplified teaching model, not an exact replica of the museum's Olivetti machine.</p></div></article>
+<article class="mission" id="typing"><div class="mission-top"><span class="num">04</span><span class="time">TYPE · 3 MIN</span></div><h3>Typing Challenge</h3><p>Compare the feel of a physical keyboard with a digital keyboard. If the museum permits, try the original machine only under staff guidance.</p><div class="task"><div class="type-sample" id="target">HELLO APM</div><input id="typed" placeholder="Type the message above..." autocomplete="off"><button class="btn dark" onclick="checkTyping()">Submit typing</button><div id="type-feedback" class="feedback hidden"></div></div></article>
 </div>
-</section>
-
-<section class="mission" id="history">
-<div class="mission-head"><div><div class="tag">MISSION 01</div><h2>Discover the Story</h2></div><span class="pill" style="color:var(--teal);border-color:#b9d0cc">2 MIN</span></div>
-<p>Before digital keyboards, people developed different tools to record and reproduce written language. Watch a short introduction prepared by the project team, then answer the question.</p>
-<div style="background:#e9e5da;border-radius:12px;padding:22px;text-align:center;margin:12px 0">
-<div style="font-size:36px">▶</div><b>Typewriter History · 30–45 sec</b><p class="muted">Video placeholder: insert the group's Canva historical video here.</p>
-</div>
-<h3>Quick question</h3><p>Which device allows a user to produce characters on paper by pressing keys connected to a mechanical printing mechanism?</p>
-<button class="choice" onclick="answer('history',this,false)">A. A radio receiver</button>
-<button class="choice" onclick="answer('history',this,true)">B. A typewriter</button>
-<button class="choice" onclick="answer('history',this,false)">C. A projector</button>
-<div id="history-feedback" class="feedback hidden"></div>
-</section>
-
-<section class="mission hidden" id="timeline">
-<div class="mission-head"><div><div class="tag">MISSION 02</div><h2>Timeline Puzzle</h2></div><span class="pill" style="color:var(--teal);border-color:#b9d0cc">2 MIN</span></div>
-<p>Arrange these broad stages from earliest to latest. Use the arrows to move each item.</p>
-<div class="stage-list" id="stages"></div>
-<button onclick="checkTimeline()">Check my timeline</button><div id="timeline-feedback" class="feedback hidden"></div>
-</section>
-
-<section class="mission hidden" id="mechanism">
-<div class="mission-head"><div><div class="tag">MISSION 03</div><h2>3D Mechanical Explorer</h2></div><span class="pill" style="color:var(--teal);border-color:#b9d0cc">3 MIN</span></div>
-<p><b>Predict → Press → Observe → Explain.</b> Use the separate 3D-printed demonstrator. Press the oversized key, watch the linkage and typebar arm move, then answer below.</p>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:14px 0">
-<div style="background:#f1eee5;border-radius:10px;padding:14px">①<br><b>Keycap</b><div class="muted">Press</div></div>
-<div style="background:#f1eee5;border-radius:10px;padding:14px">②<br><b>Linkage</b><div class="muted">Transfers motion</div></div>
-<div style="background:#f1eee5;border-radius:10px;padding:14px">③<br><b>Typebar</b><div class="muted">Moves to print</div></div>
-</div>
-<h3>Which part transfers movement from the key toward the typebar?</h3>
-<button class="choice" onclick="answer('mechanism',this,false)">A. Paper tray</button>
-<button class="choice" onclick="answer('mechanism',this,true)">B. Lever / linkage</button>
-<button class="choice" onclick="answer('mechanism',this,false)">C. Ribbon spool only</button>
-<div id="mechanism-feedback" class="feedback hidden"></div>
-<p class="muted">Note: the physical model is a simplified teaching demonstrator, not an exact replica of the museum's Olivetti mechanism.</p>
-</section>
-
-<section class="mission hidden" id="typing">
-<div class="mission-head"><div><div class="tag">MISSION 04</div><h2>Typing Challenge</h2></div><span class="pill" style="color:var(--teal);border-color:#b9d0cc">3 MIN</span></div>
-<p>Choose a target and type it below. If the museum permits, compare this digital task with a separate practice typewriter.</p>
-<div class="feedback"><b>Target message</b><div style="font: bold 20px Georgia;margin-top:7px" id="target">HELLO WORLD</div></div>
-<input id="typed" placeholder="Type the target message here..." oninput="document.getElementById('type-feedback').classList.add('hidden')">
-<button onclick="checkTyping()" style="margin-top:10px">Submit typing mission</button>
-<div id="type-feedback" class="feedback hidden"></div>
-<p class="muted">For the final build, add optional difficulty choices, a timer and accuracy scoring. Speed should not be the only measure of success.</p>
-</section>
-
-<section class="mission hidden" id="finish">
-<div class="mission-head"><div><div class="tag">FINAL MISSION</div><h2>Unlock Your Achievement</h2></div></div>
-<p>Bring your discoveries together. What is one important difference between a mechanical typewriter and typing on a smartphone or computer?</p>
-<input id="reflection" placeholder="Write one difference...">
-<button onclick="finishQuest()" style="margin-top:10px">Complete the quest</button>
-<div id="certificate" class="badge hidden" style="margin-top:16px">
-<div style="font-size:42px">🏆</div><div class="tag">APM MUSEUM LEARNING QUEST</div>
-<h2>TYPEWRITER EXPLORER</h2><p>You explored the history, examined the mechanism and completed the typing mission.</p>
-<b id="final-score">0 POINTS</b>
-</div>
-</section>
+</div></section>
+<section><div class="wrap"><div class="section-head"><div><div class="kicker">04 / Collection highlights</div><h2>Meet the machines.</h2></div><p>Observe the different forms, keyboard layouts and designs represented in the APM collection.</p></div>
+<div class="collection"><article><img src="assets/apm-typewriter-models.webp" alt="Different typewriter models"><h3>Many forms</h3><p>Compare the shape, size and design of different machines.</p></article><article><img src="assets/apm-olivetti-typing.webp" alt="Olivetti typewriter"><h3>Keys and action</h3><p>Notice the physical keys and the mechanical action behind each character.</p></article><article><img src="assets/apm-typewriter-collection.webp" alt="Museum typewriter collection"><h3>Design through time</h3><p>Look for changes in materials, portability and keyboard arrangement.</p></article></div></div></section>
+<section class="finish" id="finish"><div class="wrap"><div class="section-head"><div><div class="kicker">05 / Final mission</div><h2>What did the keystroke change?</h2></div><p>Reflect on what you discovered. There is no single perfect answer—explain one difference in your own words.</p></div>
+<div class="finish-card"><div class="medal">🏆</div><div class="kicker">APM MUSEUM LEARNING QUEST</div><h2>TYPEWRITER EXPLORER</h2><p>What is one important difference between a mechanical typewriter and typing on a smartphone or computer?</p><textarea id="reflection" rows="3" placeholder="Write your reflection here..."></textarea><button class="btn" onclick="finishQuest()">Complete my quest</button><p id="certificate-score" class="hidden"><b id="final-score">0 POINTS</b><br>Thank you for exploring APM!</p></div></div></section>
 </main>
-<footer>Prototype preview · Replace the video placeholder and verify all historical content before public use.</footer>
+<footer><div class="wrap">A learning prototype for the APM Museum, Universiti Malaya. Please verify historical labels and obtain permission before public use of exhibition photographs. The original typewriters should only be handled with museum staff approval.</div></footer>
 <script>
-let points=0, completed=new Set(), current='history';
-const correct={history:false,mechanism:false};
-const correctOrder=['Early symbols / pictographs','Handwriting','Printing technology','Mechanical typewriter','Digital typing'];
-let order=['Mechanical typewriter','Early symbols / pictographs','Digital typing','Handwriting','Printing technology'];
-function startQuest(){show('history');document.getElementById('history').scrollIntoView({behavior:'smooth'});}
-function show(id){document.querySelectorAll('.mission').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');current=id;document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
-function update(){document.getElementById('points').textContent=points;document.getElementById('done').textContent=completed.size+' / 4';document.getElementById('progress').style.width=(completed.size/4*100)+'%';document.getElementById('rank').textContent=completed.size===4?'Explorer':completed.size>=2?'Discoverer':'Beginner';}
-function complete(id,score){if(!completed.has(id)){completed.add(id);points+=score;update();}}
-function answer(id,btn,ok){let box=document.getElementById(id+'-feedback');box.classList.remove('hidden');if(ok){box.textContent='Correct! You have completed this mission and earned 20 points.';complete(id,20);}else{box.textContent='Not quite. Try again and think about the role of the device or component.';} }
-function renderStages(){let el=document.getElementById('stages');el.innerHTML='';order.forEach((s,i)=>{let d=document.createElement('div');d.className='stage';d.innerHTML='<b>'+(i+1)+'. '+s+'</b><span><button class="secondary" '+(i===0?'disabled':'')+' onclick="move('+i+',-1)">↑</button> <button class="secondary" '+(i===order.length-1?'disabled':'')+' onclick="move('+i+',1)">↓</button></span>';el.appendChild(d);});}
-function move(i,dir){[order[i],order[i+dir]]=[order[i+dir],order[i]];renderStages();document.getElementById('timeline-feedback').classList.add('hidden');}
-function checkTimeline(){let f=document.getElementById('timeline-feedback');f.classList.remove('hidden');if(order.every((x,i)=>x===correctOrder[i])){f.textContent='Excellent! Your sequence is correct. You earned 20 points.';complete('timeline',20);}else{f.textContent='Almost there. Hint: begin with early symbols, then move toward digital typing.';}}
-function checkTyping(){let v=document.getElementById('typed').value.trim().toUpperCase(),target=document.getElementById('target').textContent;let f=document.getElementById('type-feedback');f.classList.remove('hidden');if(v===target){f.textContent='Great work! Exact match. You earned 20 points.';complete('typing',20);}else{f.textContent='Check the letters and spaces, then try again.';}}
-function finishQuest(){let r=document.getElementById('reflection').value.trim();if(!r){alert('Please write one difference before completing the quest.');return;}document.getElementById('certificate').classList.remove('hidden');document.getElementById('final-score').textContent=points+' POINTS';document.getElementById('certificate').scrollIntoView({behavior:'smooth'});}
+let points=0,completed=new Set();const correctOrder=['Early symbols / pictographs','Handwriting','Printing technology','Mechanical typewriter','Digital typing'];let order=['Mechanical typewriter','Early symbols / pictographs','Digital typing','Handwriting','Printing technology'];
+function update(){document.getElementById('points').textContent=points;document.getElementById('done').textContent=completed.size+' / 4';document.getElementById('progress').style.width=(completed.size/4*100)+'%';document.getElementById('rank').textContent=completed.size===4?'Explorer':completed.size>=2?'Discoverer':'Beginner'}
+function complete(id){if(!completed.has(id)){completed.add(id);points+=20;update()}}
+function answer(id,btn,ok){const f=document.getElementById(id+'-feedback');f.classList.remove('hidden');if(ok){f.textContent='Correct! Mission completed. +20 points';complete(id);btn.style.borderColor='#64745a'}else{f.textContent='Not quite. Look at the exhibit again and try once more.'}}
+function renderStages(){const el=document.getElementById('stages');el.innerHTML='';order.forEach((s,i)=>{const row=document.createElement('div');row.className='order-item';const label=document.createElement('b');label.textContent=(i+1)+'. '+s;const controls=document.createElement('span');const up=document.createElement('button');up.textContent='↑';up.disabled=i===0;up.onclick=()=>move(i,-1);const down=document.createElement('button');down.textContent='↓';down.disabled=i===order.length-1;down.onclick=()=>move(i,1);controls.append(up,down);row.append(label,controls);el.append(row)})}
+function move(i,d){[order[i],order[i+d]]=[order[i+d],order[i]];renderStages();document.getElementById('timeline-feedback').classList.add('hidden')}
+function checkTimeline(){const f=document.getElementById('timeline-feedback');f.classList.remove('hidden');if(order.every((x,i)=>x===correctOrder[i])){f.textContent='Excellent! Your sequence is correct. +20 points';complete('timeline')}else{f.textContent='Almost there. Start with early symbols, then move toward digital typing.'}}
+function checkTyping(){const v=document.getElementById('typed').value.trim().toUpperCase(),t=document.getElementById('target').textContent;const f=document.getElementById('type-feedback');f.classList.remove('hidden');if(v===t){f.textContent='Great work! Exact match. +20 points';complete('typing')}else{f.textContent='Check the letters and spaces, then try again.'}}
+function finishQuest(){if(!document.getElementById('reflection').value.trim()){alert('Please write a short reflection first.');return}document.getElementById('certificate-score').classList.remove('hidden');document.getElementById('final-score').textContent=points+' POINTS';}
 renderStages();update();
 </script>
 </body></html>
